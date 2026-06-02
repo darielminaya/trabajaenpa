@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Buscar empleos · TrabajaEnPA</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<script>
+  tailwind.config = { theme: { extend: {
+    fontFamily: { sans: ['Inter','sans-serif'] },
+    colors: { brand: {50:'#f5f3ff',100:'#ede9fe',200:'#ddd6fe',300:'#c4b5fd',400:'#a78bfa',500:'#8b5cf6',600:'#7c3aed',700:'#6d28d9',800:'#5b21b6',900:'#4c1d95',950:'#2e1065'} }
+  }}}
+</script>
+<style>body{background:#fafafb;color:#1e1b2e}.glass{backdrop-filter:blur(8px)}</style>
+</head>
+<body class="font-sans">
+
+<header class="sticky top-0 z-50 bg-white/80 glass border-b border-brand-100">
+  <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2 font-extrabold text-xl tracking-tight">
+      <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-700 text-white text-sm font-black">PA</span><span>TrabajaEnPA</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 whitespace-nowrap">
+      <a href="empleos.html" class="text-brand-700 font-semibold">Buscar empleos</a>
+      <a href="empleadores.html" class="hover:text-brand-700">Para empleadores</a>
+      <a href="index.html#como-funciona" class="hover:text-brand-700">Cómo funciona</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <div class="hidden sm:flex items-center text-xs font-semibold rounded-full border border-brand-200 overflow-hidden">
+        <span class="px-2.5 py-1 bg-brand-700 text-white">ES</span><span class="px-2.5 py-1 text-slate-500">EN</span>
+      </div>
+      <a href="#" class="text-sm font-semibold bg-brand-700 text-white px-4 py-2 rounded-lg hover:bg-brand-800">Crear cuenta</a>
+    </div>
+  </div>
+</header>
+
+<!-- SEARCH HEADER -->
+<div class="bg-white border-b border-slate-100">
+  <div class="max-w-7xl mx-auto px-5 py-5">
+    <div class="bg-slate-50 rounded-2xl p-2 flex flex-col sm:flex-row gap-2 border border-slate-100">
+      <div class="flex-1 flex items-center gap-2 px-3">
+        <svg class="h-5 w-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input class="w-full py-2.5 bg-transparent text-slate-800 placeholder:text-slate-400 outline-none" value="" placeholder="Cargo o palabra clave" />
+      </div>
+      <div class="hidden sm:block w-px bg-slate-200 my-2"></div>
+      <div class="flex-1 flex items-center gap-2 px-3">
+        <svg class="h-5 w-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <input class="w-full py-2.5 bg-transparent text-slate-800 placeholder:text-slate-400 outline-none" value="Erie, PA" />
+      </div>
+      <button class="bg-brand-700 hover:bg-brand-800 text-white font-semibold px-7 py-2.5 rounded-xl">Buscar</button>
+    </div>
+  </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-5 py-8 grid lg:grid-cols-[260px_1fr] gap-8">
+
+  <!-- FILTERS -->
+  <aside class="space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-100 p-5">
+      <h3 class="font-bold mb-3">Categoría</h3>
+      <ul class="space-y-2 text-sm">
+        <li class="flex items-center gap-2"><input type="checkbox" checked class="accent-brand-700 h-4 w-4"><span>Restaurante (84)</span></li>
+        <li class="flex items-center gap-2"><input type="checkbox" class="accent-brand-700 h-4 w-4"><span>Almacén (61)</span></li>
+        <li class="flex items-center gap-2"><input type="checkbox" class="accent-brand-700 h-4 w-4"><span>Limpieza (47)</span></li>
+        <li class="flex items-center gap-2"><input type="checkbox" class="accent-brand-700 h-4 w-4"><span>Construcción (39)</span></li>
+        <li class="flex items-center gap-2"><input type="checkbox" class="accent-brand-700 h-4 w-4"><span>Manufactura (33)</span></li>
+        <li class="flex items-center gap-2"><input type="checkbox" class="accent-brand-700 h-4 w-4"><span>Cuidado de personas (28)</span></li>
+      </ul>
+    </div>
+    <div class="bg-white rounded-2xl border border-slate-100 p-5">
+      <h3 class="font-bold mb-3">Tipo de empleo</h3>
+      <ul class="space-y-2 text-sm">
+        <li class="flex items-center gap-2"><input type="checkbox" class="accent-brand-700 h-4 w-4"><span>Tiempo completo</span></li>
+        <li class="flex items-center gap-2"><input type="checkbox" class="accent-brand-700 h-4 w-4"><span>Medio tiempo</span></li>
+        <li class="flex items-center gap-2"><input type="checkbox" class="accent-brand-700 h-4 w-4"><span>Temporal</span></li>
+      </ul>
+    </div>
+    <div class="bg-white rounded-2xl border border-slate-100 p-5">
+      <h3 class="font-bold mb-3">Salario mínimo</h3>
+      <input type="range" min="13" max="30" value="16" class="w-full accent-brand-700">
+      <div class="flex justify-between text-xs text-slate-500 mt-1"><span>$13/h</span><span class="font-semibold text-brand-700">$16/h</span><span>$30/h</span></div>
+    </div>
+  </aside>
+
+  <!-- RESULTS -->
+  <main>
+    <div class="flex items-center justify-between mb-5">
+      <p class="text-slate-600"><span class="font-bold text-slate-900">340 empleos</span> en Erie, PA y alrededores</p>
+      <select class="text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
+        <option>Más recientes</option><option>Mejor salario</option><option>Más cercanos</option>
+      </select>
+    </div>
+
+    <div class="space-y-4">
+      <!-- listing row -->
+      <a href="empleo.html" class="group block bg-white rounded-2xl border border-slate-100 p-5 hover:shadow-xl hover:shadow-brand-900/5 hover:border-brand-200 transition">
+        <div class="flex gap-4">
+          <div class="h-14 w-14 shrink-0 rounded-xl bg-orange-100 text-orange-700 grid place-items-center font-black text-lg">LM</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-bold text-lg group-hover:text-brand-700">Cocinero / Ayudante de cocina</h3>
+                <p class="text-sm text-slate-500">La Mesa Restaurant · Erie, PA</p>
+              </div>
+              <span class="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-green-700 bg-green-50 px-2 py-1 rounded-full"><svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.6 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/></svg>Verificado</span>
+            </div>
+            <p class="text-sm text-slate-600 mt-2 line-clamp-2">Buscamos cocinero con experiencia en cocina mexicana. Ambiente familiar, propinas compartidas. No se requiere inglés.</p>
+            <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
+              <span class="bg-brand-50 text-brand-700 rounded-full px-2.5 py-1 font-medium">Tiempo completo</span>
+              <span class="bg-slate-100 text-slate-600 rounded-full px-2.5 py-1 font-medium">Restaurante</span>
+              <span class="font-bold text-brand-800 ml-auto">$16 – $19/hora</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="empleo.html" class="group block bg-white rounded-2xl border border-slate-100 p-5 hover:shadow-xl hover:shadow-brand-900/5 hover:border-brand-200 transition">
+        <div class="flex gap-4">
+          <div class="h-14 w-14 shrink-0 rounded-xl bg-blue-100 text-blue-700 grid place-items-center font-black text-lg">GW</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-bold text-lg group-hover:text-brand-700">Operario de almacén — turno noche</h3>
+                <p class="text-sm text-slate-500">GreatLakes Warehouse · Meadville, PA</p>
+              </div>
+              <span class="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-green-700 bg-green-50 px-2 py-1 rounded-full"><svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.6 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/></svg>Verificado</span>
+            </div>
+            <p class="text-sm text-slate-600 mt-2 line-clamp-2">Carga y descarga de mercancía, manejo de montacargas (entrenamiento disponible). Transporte desde Erie disponible.</p>
+            <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
+              <span class="bg-brand-50 text-brand-700 rounded-full px-2.5 py-1 font-medium">Turno noche</span>
+              <span class="bg-slate-100 text-slate-600 rounded-full px-2.5 py-1 font-medium">Almacén</span>
+              <span class="font-bold text-brand-800 ml-auto">$18/hora</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="empleo.html" class="group block bg-white rounded-2xl border border-slate-100 p-5 hover:shadow-xl hover:shadow-brand-900/5 hover:border-brand-200 transition">
+        <div class="flex gap-4">
+          <div class="h-14 w-14 shrink-0 rounded-xl bg-emerald-100 text-emerald-700 grid place-items-center font-black text-lg">CL</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-bold text-lg group-hover:text-brand-700">Personal de limpieza de oficinas</h3>
+                <p class="text-sm text-slate-500">CleanPro Services · Hermitage, PA</p>
+              </div>
+              <span class="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-green-700 bg-green-50 px-2 py-1 rounded-full"><svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.6 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/></svg>Verificado</span>
+            </div>
+            <p class="text-sm text-slate-600 mt-2 line-clamp-2">Limpieza de oficinas por la tarde-noche. Horario flexible, ideal para complementar ingresos. No requiere experiencia.</p>
+            <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
+              <span class="bg-brand-50 text-brand-700 rounded-full px-2.5 py-1 font-medium">Medio tiempo</span>
+              <span class="bg-slate-100 text-slate-600 rounded-full px-2.5 py-1 font-medium">Limpieza</span>
+              <span class="font-bold text-brand-800 ml-auto">$15/hora</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="empleo.html" class="group block bg-white rounded-2xl border border-slate-100 p-5 hover:shadow-xl hover:shadow-brand-900/5 hover:border-brand-200 transition">
+        <div class="flex gap-4">
+          <div class="h-14 w-14 shrink-0 rounded-xl bg-purple-100 text-purple-700 grid place-items-center font-black text-lg">NP</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-bold text-lg group-hover:text-brand-700">Ayudante de manufactura</h3>
+                <p class="text-sm text-slate-500">Northwest Plastics · Erie, PA</p>
+              </div>
+              <span class="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-green-700 bg-green-50 px-2 py-1 rounded-full"><svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.6 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/></svg>Verificado</span>
+            </div>
+            <p class="text-sm text-slate-600 mt-2 line-clamp-2">Línea de producción, control de calidad básico. Beneficios después de 90 días: seguro médico y vacaciones pagadas.</p>
+            <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
+              <span class="bg-brand-50 text-brand-700 rounded-full px-2.5 py-1 font-medium">Tiempo completo</span>
+              <span class="bg-slate-100 text-slate-600 rounded-full px-2.5 py-1 font-medium">Manufactura</span>
+              <span class="font-bold text-brand-800 ml-auto">$17 – $20/hora</span>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- pagination -->
+    <div class="mt-8 flex items-center justify-center gap-1.5 text-sm">
+      <button class="h-9 w-9 grid place-items-center rounded-lg bg-brand-700 text-white font-semibold">1</button>
+      <button class="h-9 w-9 grid place-items-center rounded-lg hover:bg-brand-50 text-slate-600">2</button>
+      <button class="h-9 w-9 grid place-items-center rounded-lg hover:bg-brand-50 text-slate-600">3</button>
+      <span class="px-2 text-slate-400">…</span>
+      <button class="h-9 w-9 grid place-items-center rounded-lg hover:bg-brand-50 text-slate-600">→</button>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
